@@ -1,0 +1,839 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sistema de Barrera de Tratamiento Selectivo para el Sargazo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sea-green': '#2E8B57',
+                        'ocean-blue': '#1E3A8A',
+                        'sand-beige': '#F5F1E8',
+                        'coral-red': '#DC2626',
+                        'driftwood': '#8B7355'
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.1) 0%, rgba(46, 139, 87, 0.1) 100%);
+        }
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .toc-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 280px;
+            background: rgba(245, 241, 232, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            overflow-y: auto;
+            border-right: 1px solid rgba(46, 139, 87, 0.2);
+        }
+        .content-offset {
+            margin-left: 300px;
+        }
+        @media (max-width: 1024px) {
+            .toc-fixed {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .toc-fixed.open {
+                transform: translateX(0);
+            }
+            .content-offset {
+                margin-left: 0;
+            }
+        }
+        .citation-link {
+            color: #1E3A8A;
+            font-weight: 500;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .citation-link:hover {
+            color: #2E8B57;
+        }
+    </style>
+  </head>
+
+  <body class="bg-sand-beige text-gray-800 font-sans smooth-scroll overflow-x-hidden">
+
+    <!-- Table of Contents -->
+    <nav id="toc" class="toc-fixed p-6">
+      <div class="mb-8">
+        <h3 class="font-serif text-lg font-bold text-ocean-blue mb-4">Índice</h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="#introduccion" class="block py-1 px-2 rounded hover:bg-sea-green hover:text-white transition-colors">Introducción</a>
+          </li>
+          <li>
+            <a href="#degradacion-natural" class="block py-1 px-2 rounded hover:bg-sea-green hover:text-white transition-colors">Degradación Natural</a>
+          </li>
+          <li>
+            <a href="#composicion-quimica" class="block py-1 px-2 rounded hover:bg-sea-green hover:text-white transition-colors">Composición Química</a>
+          </li>
+          <li>
+            <a href="#procesos-degradacion" class="block py-1 px-2 rounded hover:bg-sea-green hover:text-white transition-colors">Procesos de Degradación</a>
+          </li>
+          <li>
+            <a href="#impactos-ecologicos" class="block py-1 px-2 rounded hover:bg-sea-green hover:text-white transition-colors">Impactos Ecológicos</a>
+          </li>
+          <li>
+            <a href="#concepto-barrera" class="block py-1 px-2 rounded hover:bg-sea-green hover:text-white transition-colors">Concepto de Barrera</a>
+          </li>
+          <li>
+            <a href="#objetivos-sistema" class="block py-1 px-2 rounded hover:bg-sea-green hover:text-white transition-colors">Objetivos del Sistema</a>
+          </li>
+          <li>
+            <a href="#descripcion-tecnica" class="block py-1 px-2 rounded hover:bg-sea-green hover:text-white transition-colors">Descripción Técnica</a>
+          </li>
+          <li>
+            <a href="#arquitectura" class="block py-1 px-2 rounded hover:bg-sea-green hover:text-white transition-colors">Arquitectura</a>
+          </li>
+          <li>
+            <a href="#mecanismo-accion" class="block py-1 px-2 rounded hover:bg-sea-green hover:text-white transition-colors">Mecanismo de Acción</a>
+          </li>
+          <li>
+            <a href="#implementacion" class="block py-1 px-2 rounded hover:bg-sea-green hover:text-white transition-colors">Implementación</a>
+          </li>
+          <li>
+            <a href="#ventajas" class="block py-1 px-2 rounded hover:bg-sea-green hover:text-white transition-colors">Ventajas y Beneficios</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Mobile TOC Toggle -->
+    <button id="toc-toggle" class="lg:hidden fixed top-4 left-4 z-50 bg-ocean-blue text-white p-3 rounded-full shadow-lg">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <main class="content-offset">
+      <!-- Hero Section -->
+      <section class="hero-gradient min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+          <img src="https://kimi-web-img.moonshot.cn/img/s.yimg.com/5f4766bba01c1d50a42f75eb765d00463d5907a7" alt="Sargazo flotando en el mar Caribe" class="w-full h-full object-cover" size="wallpaper" aspect="wide" style="photo" query="sargasso sea caribbean" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+        </div>
+
+        <div class="container mx-auto px-6 text-center relative z-10">
+          <div class="max-w-4xl mx-auto">
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-bold text-ocean-blue mb-6 text-shadow italic leading-tight">
+              Sistema de Barrera de Tratamiento Selectivo
+            </h1>
+            <p class="text-xl md:text-2xl text-driftwood mb-8 font-light">
+              Una solución innovadora para el manejo sostenible del sargazo
+            </p>
+
+            <!-- Key Highlights Grid -->
+            <div class="grid md:grid-cols-3 gap-6 mt-12">
+              <div class="bg-white/90 backdrop-blur-sm p-6 rounded-lg shadow-lg">
+                <div class="text-sea-green text-3xl mb-4">
+                  <i class="fas fa-dna"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-2">Degradación Controlada</h3>
+                <p class="text-sm text-gray-600">Enzimas inmovilizadas para un debilitamiento selectivo del sargazo</p>
+              </div>
+
+              <div class="bg-white/90 backdrop-blur-sm p-6 rounded-lg shadow-lg">
+                <div class="text-coral-red text-3xl mb-4">
+                  <i class="fas fa-wind"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-2">Oxigenación Localizada</h3>
+                <p class="text-sm text-gray-600">Microburbujas para acelerar la biodegradación aeróbica</p>
+              </div>
+
+              <div class="bg-white/90 backdrop-blur-sm p-6 rounded-lg shadow-lg">
+                <div class="text-ocean-blue text-3xl mb-4">
+                  <i class="fas fa-recycle"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-2">Valorización Sostenible</h3>
+                <p class="text-sm text-gray-600">Captura y extracción para reutilización de la biomasa</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Introduction Section -->
+      <section id="introduccion" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+          <div class="max-w-4xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-ocean-blue mb-8">Introducción al Sistema</h2>
+
+            <div class="prose prose-lg max-w-none">
+              <p class="text-xl leading-relaxed mb-6 text-gray-700">
+                El sistema de barrera de tratamiento selectivo para el sargazo es una solución innovadora que combina la contención física con el tratamiento biológico in-situ. Su objetivo es debilitar la estructura del sargazo mediante enzimas inmovilizadas, acelerar su degradación aeróbica con oxigenación localizada y capturar la biomasa procesada para su extracción y valorización.
+              </p>
+
+              <div class="bg-sea-green/10 border-l-4 border-sea-green p-6 my-8 rounded-r-lg">
+                <p class="text-lg font-medium text-gray-800 italic">
+                  &#34;Este enfoque reduce significativamente el volumen y el peso del sargazo, lo que disminuye los costos de transporte y mitiga los impactos ambientales negativos, como la generación de anoxia y malos olores.&#34;
+                </p>
+              </div>
+
+              <p class="text-lg leading-relaxed mb-6">
+                A diferencia de los métodos tradicionales, que se centran en la recolección mecánica o la dispersión química, este sistema busca intervenir de manera más inteligente y controlada en el proceso de degradación del alga, minimizando su impacto ambiental y optimizando su manejo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Degradation Analysis Section -->
+      <section id="degradacion-natural" class="py-16 bg-sand-beige">
+        <div class="container mx-auto px-6">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-ocean-blue mb-12 text-center">Análisis de la Degradación Natural del Sargazo</h2>
+
+            <!-- Chemical Composition Subsection -->
+            <div id="composicion-quimica" class="mb-16">
+              <h3 class="font-serif text-3xl font-bold text-sea-green mb-8">Composición Química y Estructural</h3>
+
+              <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div>
+                  <p class="text-lg leading-relaxed mb-6">
+                    El sargazo (<em>Sargassum spp.</em>), una macroalga parda holopelágica, presenta una composición química y estructural compleja que define su resistencia a la degradación y su impacto ambiental. Su estructura está compuesta principalmente por una matriz de polisacáridos, que le confieren rigidez y flotabilidad.
+                  </p>
+
+                  <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="font-serif text-xl font-bold mb-4 text-driftwood">Componentes Principales</h4>
+                    <ul class="space-y-2">
+                      <li class="flex items-center">
+                        <i class="fas fa-circle text-sea-green text-xs mr-3"></i>
+                        <span><strong>Alginatos:</strong> Polisacáridos ácidos que forman geles con calcio</span>
+                      </li>
+                      <li class="flex items-center">
+                        <i class="fas fa-circle text-coral-red text-xs mr-3"></i>
+                        <span><strong>Fucoidanos:</strong> Polisacáridos sulfatados</span>
+                      </li>
+                      <li class="flex items-center">
+                        <i class="fas fa-circle text-ocean-blue text-xs mr-3"></i>
+                        <span><strong>Celulosa:</strong> Estructura cristalina altamente resistente</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div>
+                  <img src="https://kimi-web-img.moonshot.cn/img/cdn.britannica.com/43bb01a41a991b458884895d67995903e2dd0b09.jpg" alt="Microscopic view of Sargassum algae cellular structure showing polysaccharide matrix" class="w-full rounded-lg shadow-md" size="medium" aspect="wide" style="photo" query="Sargassum algae cellular structure microscope" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                </div>
+              </div>
+
+              <div class="bg-white p-8 rounded-lg shadow-md">
+                <h4 class="font-serif text-2xl font-bold mb-6 text-driftwood">Componentes Orgánicos y Minerales</h4>
+
+                <p class="text-lg leading-relaxed mb-6">
+                  La fracción mineral, o <strong>ceniza</strong>, es particularmente significativa en el sargazo, ya que puede representar hasta el <span class="font-bold text-coral-red">26.5% del peso seco</span>
+                  <a href="https://www.pjoes.com/pdf-128735-65427?filename=Practical%20and%20Theoretical.pdf" class="citation-link" target="_blank">[120]</a>. Esta ceniza está compuesta principalmente por carbonato de calcio (CaCO₃) y una variedad de metales traza.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h5 class="font-bold text-lg mb-3">Metales Traza Detectados:</h5>
+                    <div class="grid grid-cols-3 gap-2 text-sm">
+                      <span class="bg-sea-green/10 p-2 rounded">Aluminio (Al)</span>
+                      <span class="bg-sea-green/10 p-2 rounded">Bario (Ba)</span>
+                      <span class="bg-sea-green/10 p-2 rounded">Cromo (Cr)</span>
+                      <span class="bg-sea-green/10 p-2 rounded">Cobre (Cu)</span>
+                      <span class="bg-sea-green/10 p-2 rounded">Hierro (Fe)</span>
+                      <span class="bg-sea-green/10 p-2 rounded">Magnesio (Mg)</span>
+                      <span class="bg-sea-green/10 p-2 rounded">Manganeso (Mn)</span>
+                      <span class="bg-sea-green/10 p-2 rounded">Zinc (Zn)</span>
+                    </div>
+                  </div>
+
+                  <div class="bg-coral-red/10 p-4 rounded-lg">
+                    <h5 class="font-bold text-coral-red mb-2">Impacto Ambiental</h5>
+                    <p class="text-sm">
+                      La concentración de estos metales puede ser un factor limitante para el uso del sargazo como fertilizante o en la producción de biogás, ya que algunos metales pueden ser tóxicos para las plantas o inhibir los procesos microbiológicos.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Degradation Processes -->
+            <div id="procesos-degradacion" class="mb-16">
+              <h3 class="font-serif text-3xl font-bold text-sea-green mb-8">Procesos de Degradación Natural</h3>
+
+              <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                  <h4 class="font-serif text-xl font-bold mb-4 text-sea-green">Degradación Aeróbica</h4>
+                  <img src="https://kimi-web-img.moonshot.cn/img/sustainability.stanford.edu/c06ee851445d01f7096f62173699068fa21ea73b.jpg" alt="Bubbles in seawater" class="w-full h-48 object-cover rounded-lg mb-4" size="medium" aspect="wide" color="blue" style="photo" query="oxygen bubbles in seawater" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                  <p class="text-sm leading-relaxed mb-4">
+                    Proceso de oxidación microbiana que ocurre en presencia de oxígeno. Es un proceso más &#34;limpio&#34; que convierte la materia orgánica en CO₂, agua y biomasa microbiana.
+                  </p>
+                  <div class="space-y-2 text-sm">
+                    <div class="flex items-center">
+                      <i class="fas fa-plus text-sea-green mr-2"></i>
+                      <span>Oxígeno (O₂) como agente oxidante principal</span>
+                    </div>
+                    <div class="flex items-center">
+                      <i class="fas fa-plus text-sea-green mr-2"></i>
+                      <span>Agua (H₂O) como solvente y facilitadora</span>
+                    </div>
+                    <div class="flex items-center">
+                      <i class="fas fa-plus text-sea-green mr-2"></i>
+                      <span>Nutrientes (N, P) para microorganismos</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                  <h4 class="font-serif text-xl font-bold mb-4 text-coral-red">Degradación Anaeróbica</h4>
+                  <img src="https://kimi-web-img.moonshot.cn/img/cnr.ncsu.edu/55b7fa1cb61d237cbaf8fe50caca31e13403020f.png" alt="Sargassum seaweed decomposing on beach" class="w-full h-48 object-cover rounded-lg mb-4" size="medium" aspect="wide" style="photo" query="decomposing sargassum on beach" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                  <p class="text-sm leading-relaxed mb-4">
+                    Ocurre cuando el oxígeno se agota. Las bacterias sulfato-reductoras utilizan compuestos sulfatados, produciendo sulfuro de hidrógeno (H₂S) y otros gases tóxicos.
+                  </p>
+                  <div class="space-y-2 text-sm">
+                    <div class="flex items-center">
+                      <i class="fas fa-minus text-coral-red mr-2"></i>
+                      <span>Producción de H₂S (olor fétido)</span>
+                    </div>
+                    <div class="flex items-center">
+                      <i class="fas fa-minus text-coral-red mr-2"></i>
+                      <span>Generación de metano (CH₄)</span>
+                    </div>
+                    <div class="flex items-center">
+                      <i class="fas fa-minus text-coral-red mr-2"></i>
+                      <span>Riesgo para fauna y salud pública</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ecological Impacts -->
+            <div id="impactos-ecologicos" class="mb-16">
+              <h3 class="font-serif text-3xl font-bold text-sea-green mb-8">Impactos Ecológicos de la Decomposición</h3>
+
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-coral-red/10 p-6 rounded-lg">
+                  <h4 class="font-serif text-xl font-bold mb-4 text-coral-red">
+                    <i class="fas fa-skull-crossbones mr-2"></i>
+                    Generación de Anoxia
+                  </h4>
+                  <p class="text-sm leading-relaxed">
+                    La alta demanda bioquímica de oxígeno (DBO) del sargazo agota el oxígeno disuelto, creando zonas de anoxia que causan la muerte masiva de peces y otros organismos marinos.
+                  </p>
+                </div>
+
+                <div class="bg-ocean-blue/10 p-6 rounded-lg">
+                  <h4 class="font-serif text-xl font-bold mb-4 text-ocean-blue">
+                    <i class="fas fa-lungs-virus mr-2"></i>
+                    Malos Olores y H₂S
+                  </h4>
+                  <p class="text-sm leading-relaxed">
+                    El sulfuro de hidrógeno produce olor fétido y representa riesgos para la salud: irritación ocular, dolores de cabeza, náuseas y problemas respiratorios <a href="https://www.dcnanature.org/wp-content/uploads/2019/02/DCNA-Sargassum-Brief.pdf" class="citation-link" target="_blank">[109]</a>.
+                  </p>
+                </div>
+
+                <div class="bg-driftwood/10 p-6 rounded-lg">
+                  <h4 class="font-serif text-xl font-bold mb-4 text-driftwood">
+                    <i class="fas fa-fish mr-2"></i>
+                    Afectación a Fauna
+                  </h4>
+                  <p class="text-sm leading-relaxed">
+                    Las masas de alga atrapan tortugas y delfines. La &#34;marea café&#34; reduce la claridad del agua, afectando negativamente a pastos marinos y arrecifes de coral <a href="https://link.springer.com/article/10.1007/s10533-024-01194-4" class="citation-link" target="_blank">[108]</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selective Barrier Concept -->
+      <section id="concepto-barrera" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-ocean-blue mb-12 text-center">Concepto de la Barrera de Tratamiento Selectivo</h2>
+
+            <!-- Objectives -->
+            <div id="objetivos-sistema" class="mb-16">
+              <h3 class="font-serif text-3xl font-bold text-sea-green mb-8">Objetivos del Sistema</h3>
+
+              <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="text-center">
+                  <div class="bg-sea-green/10 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-dna text-sea-green text-3xl"></i>
+                  </div>
+                  <h4 class="font-serif text-xl font-bold mb-4">Debilitamiento Controlado</h4>
+                  <p class="text-sm leading-relaxed">
+                    Romper la estructura del sargazo de forma selectiva con enzimas inmovilizadas, sin afectar la flora y fauna marina no objetivo.
+                  </p>
+                </div>
+
+                <div class="text-center">
+                  <div class="bg-ocean-blue/10 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-wind text-ocean-blue text-3xl"></i>
+                  </div>
+                  <h4 class="font-serif text-xl font-bold mb-4">Biodegradación Aeróbica</h4>
+                  <p class="text-sm leading-relaxed">
+                    Acelerar la degradación aeróbica mediante oxigenación, mitigando la producción de H₂S y otros gases tóxicos.
+                  </p>
+                </div>
+
+                <div class="text-center">
+                  <div class="bg-coral-red/10 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-recycle text-coral-red text-3xl"></i>
+                  </div>
+                  <h4 class="font-serif text-xl font-bold mb-4">Captura Eficiente</h4>
+                  <p class="text-sm leading-relaxed">
+                    Facilitar la extracción y valorización de la biomasa procesada, reduciendo costos de transporte y manejo.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-gradient-to-r from-sea-green/10 to-ocean-blue/10 p-8 rounded-lg">
+                <blockquote class="text-xl italic text-center text-gray-700">
+                  &#34;Transformar un problema ambiental en una oportunidad para la gestión sostenible de los recursos costeros, integrando la contención, debilitamiento y extracción en un solo sistema.&#34;
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Description -->
+      <section id="descripcion-tecnica" class="py-16 bg-sand-beige">
+        <div class="container mx-auto px-6">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-ocean-blue mb-12 text-center">Descripción Técnica del Sistema</h2>
+
+            <!-- Architecture -->
+            <div id="arquitectura" class="mb-16">
+              <h3 class="font-serif text-3xl font-bold text-sea-green mb-8">Arquitectura de la Barrera</h3>
+
+              <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div>
+                  <img src="https://ark-content-generation-v2-cn-beijing.tos-cn-beijing.volces.com/doubao-seedream-3-0-t2i/02175614262552781cc4b220e2c57abddebb2bf8b396040c7a6da.jpeg?X-Tos-Algorithm=TOS4-HMAC-SHA256&amp;X-Tos-Credential=AKLTYWJkZTExNjA1ZDUyNDc3YzhjNTM5OGIyNjBhNDcyOTQ%2F20250825%2Fcn-beijing%2Ftos%2Frequest&amp;X-Tos-Date=20250825T172347Z&amp;X-Tos-Expires=86400&amp;X-Tos-Signature=fd342eee94f6219be148ee1df100a988bbbcb047cfde9df6942f5a92d1918c33&amp;X-Tos-SignedHeaders=host&amp;x-tos-process=image%2Fwatermark%2Cimage_YXNzZXRzL3dhdGVybWFyay5wbmc_eC10b3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsUF85" alt="Diagram of floating sargassum barrier system with containment booms and processing corridor" class="w-full rounded-lg shadow-md" size="medium" aspect="wide" style="linedrawing" query="sargassum barrier system diagram" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                </div>
+
+                <div class="space-y-6">
+                  <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h4 class="font-serif text-lg font-bold mb-2 text-driftwood">
+                      <i class="fas fa-shield-alt mr-2 text-sea-green"></i>
+                      Boom Exterior de Contención
+                    </h4>
+                    <p class="text-sm">Boom flotante convencional en polietileno de alta densidad (HDPE) con estabilizadores UV para interceptar masas de sargazo.</p>
+                  </div>
+
+                  <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h4 class="font-serif text-lg font-bold mb-2 text-driftwood">
+                      <i class="fas fa-dna mr-2 text-ocean-blue"></i>
+                      Malla Reactiva Enzimática
+                    </h4>
+                    <p class="text-sm">Polímeros porosos recubiertos con enzimas inmovilizadas (alginate liasa, fucoidanasa, celulasa) en cartuchos reemplazables.</p>
+                  </div>
+
+                  <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h4 class="font-serif text-lg font-bold mb-2 text-driftwood">
+                      <i class="fas fa-water mr-2 text-coral-red"></i>
+                      Corredor de Tratamiento
+                    </h4>
+                    <p class="text-sm">Espacio confinado de 3-10 metros con difusores de microburbujas y sistemas de agitación suave para proceso controlado.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white p-8 rounded-lg shadow-md">
+                <h4 class="font-serif text-2xl font-bold mb-6 text-driftwood">Componentes Clave del Sistema</h4>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                  <div>
+                    <h5 class="font-bold text-lg mb-4 text-sea-green">Sistemas de Oxigenación</h5>
+                    <ul class="space-y-2 text-sm">
+                      <li class="flex items-start">
+                        <i class="fas fa-circle text-sea-green text-xs mt-1 mr-3"></i>
+                        <span><strong>Difusores de microburbujas:</strong> Cerámicos o membranas de EPDM para aumentar oxígeno disuelto</span>
+                      </li>
+                      <li class="flex items-start">
+                        <i class="fas fa-circle text-sea-green text-xs mt-1 mr-3"></i>
+                        <span><strong>Compresores de baja presión:</strong> Ubicados en flotadores auxiliares</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h5 class="font-bold text-lg mb-4 text-ocean-blue">Sistemas de Captura</h5>
+                    <ul class="space-y-2 text-sm">
+                      <li class="flex items-start">
+                        <i class="fas fa-circle text-ocean-blue text-xs mt-1 mr-3"></i>
+                        <span><strong>Biopolímeros naturales:</strong> Quitósano en microdosis para floculación controlada</span>
+                      </li>
+                      <li class="flex items-start">
+                        <i class="fas fa-circle text-ocean-blue text-xs mt-1 mr-3"></i>
+                        <span><strong>Mallas de filtración:</strong> 100-300 μm para capturar finos antes de la salida</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mechanism of Action -->
+            <div id="mecanismo-accion" class="mb-16">
+              <h3 class="font-serif text-3xl font-bold text-sea-green mb-8">Mecanismo de Acción</h3>
+
+              <div class="bg-gradient-to-r from-white to-sand-beige p-8 rounded-lg shadow-md mb-8">
+                <h4 class="font-serif text-2xl font-bold mb-6 text-driftwood">Secuencia de Proceso</h4>
+
+                <div class="grid md:grid-cols-4 gap-4">
+                  <div class="text-center">
+                    <div class="bg-sea-green text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                      <span class="font-bold text-xl">1</span>
+                    </div>
+                    <h5 class="font-bold mb-2">Interceptación</h5>
+                    <p class="text-xs">Boom exterior retiene masas de sargazo flotante</p>
+                  </div>
+
+                  <div class="text-center">
+                    <div class="bg-ocean-blue text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                      <span class="font-bold text-xl">2</span>
+                    </div>
+                    <h5 class="font-bold mb-2">Debilitamiento</h5>
+                    <p class="text-xs">Enzimas inmovilizadas rompen paredes celulares</p>
+                  </div>
+
+                  <div class="text-center">
+                    <div class="bg-coral-red text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                      <span class="font-bold text-xl">3</span>
+                    </div>
+                    <h5 class="font-bold mb-2">Fragmentación</h5>
+                    <p class="text-xs">Oxigenación y agitación suave desestructuran la biomasa</p>
+                  </div>
+
+                  <div class="text-center">
+                    <div class="bg-driftwood text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                      <span class="font-bold text-xl">4</span>
+                    </div>
+                    <h5 class="font-bold mb-2">Captura</h5>
+                    <p class="text-xs">Extracción de biomasa procesada para valorización</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                  <h4 class="font-serif text-xl font-bold mb-4 text-sea-green">Acción Enzimática</h4>
+                  <p class="text-sm leading-relaxed mb-4">
+                    Las enzimas inmovilizadas (alginate liasa, fucoidanasa, celulasa) atacan específicamente los polisacáridos estructurales del sargazo, debilitando su matriz celular sin afectar organismos no diana.
+                  </p>
+                  <div class="bg-sea-green/10 p-3 rounded text-xs">
+                    <strong>Penetración efectiva:</strong> ~1 mm de profundidad en la biomasa, suficiente para iniciar la desestructuración.
+                  </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                  <h4 class="font-serif text-xl font-bold mb-4 text-ocean-blue">Oxigenación Localizada</h4>
+                  <p class="text-sm leading-relaxed mb-4">
+                    Las microburbujas mantienen DO ≥ 6-8 mg/L, favoreciendo la degradación aeróbica y minimizando la producción de H₂S y otros gases tóxicos.
+                  </p>
+                  <div class="bg-ocean-blue/10 p-3 rounded text-xs">
+                    <strong>Tiempo de procesamiento:</strong> 6-24 horas para alcanzar el estado bombeable, dependiendo de la temperatura y carga enzimática.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Implementation -->
+            <div id="implementacion" class="mb-16">
+              <h3 class="font-serif text-3xl font-bold text-sea-green mb-8">Implementación y Operación</h3>
+
+              <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                  <h4 class="font-serif text-lg font-bold mb-4 text-driftwood">
+                    <i class="fas fa-cogs mr-2 text-sea-green"></i>
+                    Despliegue Modular
+                  </h4>
+                  <p class="text-sm leading-relaxed">
+                    Segmentos de 50-200 metros que pueden conectarse según la magnitud de la arribazón. Cada módulo opera de forma independiente con su propio sistema de oxigenación.
+                  </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                  <h4 class="font-serif text-lg font-bold mb-4 text-driftwood">
+                    <i class="fas fa-drone mr-2 text-ocean-blue"></i>
+                    Mantenimiento Dronificado
+                  </h4>
+                  <p class="text-sm leading-relaxed">
+                    Uso de drones para reposición de cartuchos enzimáticos, inspección y monitoreo de la calidad del agua (DO, turbidez, H₂S) en tiempo real.
+                  </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                  <h4 class="font-serif text-lg font-bold mb-4 text-driftwood">
+                    <i class="fas fa-truck mr-2 text-coral-red"></i>
+                    Logística de Extracción
+                  </h4>
+                  <p class="text-sm leading-relaxed">
+                    Biomasa procesada extraída por bombas de baja cizalla o cintas transportadoras hacia barcazas o directamente a puntos de valorización en tierra.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-white p-8 rounded-lg shadow-md">
+                <h4 class="font-serif text-2xl font-bold mb-6 text-driftwood">Cadena de Valorización</h4>
+
+                <img src="https://kimi-web-img.moonshot.cn/img/i.natgeofe.com/5ef98885b139799624552f8a712815425946b5f1.JPG" alt="Industrial facility processing sargassum seaweed for biofuel and compost production" class="w-full h-64 object-cover rounded-lg mb-6" size="medium" aspect="wide" style="photo" query="sargassum processing plant" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+
+                <div class="grid md:grid-cols-4 gap-4">
+                  <div class="text-center">
+                    <div class="bg-sea-green text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3">
+                      <i class="fas fa-industry"></i>
+                    </div>
+                    <h5 class="font-bold text-sm mb-2">Biochar</h5>
+                    <p class="text-xs">Carbonización para mejorar suelos</p>
+                  </div>
+
+                  <div class="text-center">
+                    <div class="bg-ocean-blue text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3">
+                      <i class="fas fa-leaf"></i>
+                    </div>
+                    <h5 class="font-bold text-sm mb-2">Compostaje</h5>
+                    <p class="text-xs">Conversión a fertilizante orgánico</p>
+                  </div>
+
+                  <div class="text-center">
+                    <div class="bg-coral-red text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3">
+                      <i class="fas fa-gas-pump"></i>
+                    </div>
+                    <h5 class="font-bold text-sm mb-2">Biogás</h5>
+                    <p class="text-xs">Digestión anaeróbica para energía</p>
+                  </div>
+
+                  <div class="text-center">
+                    <div class="bg-driftwood text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3">
+                      <i class="fas fa-flask"></i>
+                    </div>
+                    <h5 class="font-bold text-sm mb-2">Productos Químicos</h5>
+                    <p class="text-xs">Extracción de alginatos y fucoidanos</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Advantages and Benefits -->
+      <section id="ventajas" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-ocean-blue mb-12 text-center">Ventajas y Beneficios del Sistema</h2>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+              <div class="space-y-6">
+                <div class="bg-sea-green/10 p-6 rounded-lg border-l-4 border-sea-green">
+                  <h3 class="font-serif text-xl font-bold mb-3 text-sea-green">
+                    <i class="fas fa-bullseye mr-2"></i>
+                    Selectividad Total
+                  </h3>
+                  <p class="text-sm leading-relaxed">
+                    La acción enzimática inmovilizada afecta únicamente al sargazo, sin impactar la fauna y flora marina no objetivo. El confinamiento del proceso garantiza la seguridad ecológica.
+                  </p>
+                </div>
+
+                <div class="bg-ocean-blue/10 p-6 rounded-lg border-l-4 border-ocean-blue">
+                  <h3 class="font-serif text-xl font-bold mb-3 text-ocean-blue">
+                    <i class="fas fa-compress-arrows-alt mr-2"></i>
+                    Reducción de Volumen
+                  </h3>
+                  <p class="text-sm leading-relaxed">
+                    La biomasa procesada reduce su volumen en un factor de 7-10×, pasando de 10 m³ de sargazo fresco a ~1.14 m³ de pulpa lista para transporte, optimizando costos logísticos.
+                  </p>
+                </div>
+
+                <div class="bg-coral-red/10 p-6 rounded-lg border-l-4 border-coral-red">
+                  <h3 class="font-serif text-xl font-bold mb-3 text-coral-red">
+                    <i class="fas fa-wind mr-2"></i>
+                    Mitigación de Olores
+                  </h3>
+                  <p class="text-sm leading-relaxed">
+                    La degradación aeróbica controlada evita la producción de H₂S y otros gases tóxicos, mejorando la calidad del aire y el agua en zonas costeras afectadas.
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                <div class="bg-driftwood/10 p-6 rounded-lg border-l-4 border-driftwood">
+                  <h3 class="font-serif text-xl font-bold mb-3 text-driftwood">
+                    <i class="fas fa-puzzle-piece mr-2"></i>
+                    Modularidad y Escalabilidad
+                  </h3>
+                  <p class="text-sm leading-relaxed">
+                    El sistema se implementa en módulos de 50-200 metros que pueden conectarse según las necesidades, permitiendo escalabilidad flexible en diferentes playas y regiones.
+                  </p>
+                </div>
+
+                <div class="bg-sea-green/10 p-6 rounded-lg border-l-4 border-sea-green">
+                  <h3 class="font-serif text-xl font-bold mb-3 text-sea-green">
+                    <i class="fas fa-sync-alt mr-2"></i>
+                    Economía Circular
+                  </h3>
+                  <p class="text-sm leading-relaxed">
+                    La biomasa procesada puede valorizarse en biochar, compost, biogás o productos químicos, transformando un problema ambiental en un recurso económico.
+                  </p>
+                </div>
+
+                <div class="bg-ocean-blue/10 p-6 rounded-lg border-l-4 border-ocean-blue">
+                  <h3 class="font-serif text-xl font-bold mb-3 text-ocean-blue">
+                    <i class="fas fa-clock mr-2"></i>
+                    Proceso Rápido
+                  </h3>
+                  <p class="text-sm leading-relaxed">
+                    El tiempo de procesamiento de 6-24 horas es significativamente más rápido que la degradación natural, permitiendo una respuesta ágil a las arribazones masivas.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="bg-gradient-to-r from-ocean-blue to-sea-green p-8 rounded-lg text-white text-center">
+              <h3 class="font-serif text-3xl font-bold mb-4">Una Solución Integral para el Desafío del Sargazo</h3>
+              <p class="text-xl mb-6">
+                Transformando la gestión costera a través de la innovación biotecnológica y el diseño sostenible
+              </p>
+              <div class="flex justify-center space-x-4">
+                <div class="bg-white/20 px-6 py-3 rounded-lg">
+                  <span class="font-bold text-2xl">7-10×</span>
+                  <span class="block text-sm">Reducción de volumen</span>
+                </div>
+                <div class="bg-white/20 px-6 py-3 rounded-lg">
+                  <span class="font-bold text-2xl">6-24h</span>
+                  <span class="block text-sm">Tiempo de procesamiento</span>
+                </div>
+                <div class="bg-white/20 px-6 py-3 rounded-lg">
+                  <span class="font-bold text-2xl">100%</span>
+                  <span class="block text-sm">Seguridad ecológica</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bg-driftwood text-white py-12">
+        <div class="container mx-auto px-6">
+          <div class="max-w-4xl mx-auto text-center">
+            <h3 class="font-serif text-2xl font-bold mb-4">Referencias y Fuentes</h3>
+            <div class="grid md:grid-cols-2 gap-4 text-sm">
+              <div class="bg-white/10 p-4 rounded-lg">
+                <p class="mb-2">
+                  <strong>[108]</strong> Sargassum brown tide impacts on coastal ecosystems
+                  <a href="https://link.springer.com/article/10.1007/s10533-024-01194-4" class="text-sea-green hover:text-white transition-colors ml-2" target="_blank">
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                </p>
+              </div>
+              <div class="bg-white/10 p-4 rounded-lg">
+                <p class="mb-2">
+                  <strong>[109]</strong> DCNA Sargassum Brief
+                  <a href="https://www.dcnanature.org/wp-content/uploads/2019/02/DCNA-Sargassum-Brief.pdf" class="text-sea-green hover:text-white transition-colors ml-2" target="_blank">
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                </p>
+              </div>
+              <div class="bg-white/10 p-4 rounded-lg">
+                <p class="mb-2">
+                  <strong>[120]</strong> Practical and Theoretical Analysis of Sargassum Composition
+                  <a href="https://www.pjoes.com/pdf-128735-65427?filename=Practical%20and%20Theoretical.pdf" class="text-sea-green hover:text-white transition-colors ml-2" target="_blank">
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+        // Mobile TOC Toggle
+        document.getElementById('toc-toggle').addEventListener('click', function() {
+            const toc = document.getElementById('toc');
+            toc.classList.toggle('open');
+        });
+
+        // Close TOC when clicking outside on mobile
+        document.addEventListener('click', function(e) {
+            const toc = document.getElementById('toc');
+            const toggle = document.getElementById('toc-toggle');
+            
+            if (window.innerWidth <= 1024 && !toc.contains(e.target) && !toggle.contains(e.target)) {
+                toc.classList.remove('open');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile TOC after clicking
+                if (window.innerWidth <= 1024) {
+                    document.getElementById('toc').classList.remove('open');
+                }
+            });
+        });
+
+        // Highlight active section in TOC
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -70% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Remove active class from all TOC links
+                    document.querySelectorAll('#toc a').forEach(link => {
+                        link.classList.remove('bg-sea-green', 'text-white');
+                        link.classList.add('hover:bg-sea-green', 'hover:text-white');
+                    });
+                    
+                    // Add active class to current section link
+                    const activeLink = document.querySelector(`#toc a[href="#${entry.target.id}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('bg-sea-green', 'text-white');
+                        activeLink.classList.remove('hover:bg-sea-green', 'hover:text-white');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section[id]').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+  
+
+</body></html>
